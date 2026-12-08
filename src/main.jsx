@@ -210,7 +210,7 @@ function Bar({ lang, setLang, prefs, setPref, route }) {
 function App() {
   const route = useHash();
   const [data, setData] = useState(null);
-  const [lang, setLangS] = useState(ls('lang', navigator.language?.startsWith('ja') ? 'ja' : 'en'));
+  const [lang, setLangS] = useState(ls('lang', 'en'));
   const [p, setP] = useState({ filter: 'all', style: ls('style', 'clean'), seasonPick: ls('season', 'auto') });
   const setLang = (l) => { setLangS(l); save('lang', l); };
   const setPref = (k, v) => { setP((o) => ({ ...o, [k]: v })); if (k === 'style') save('style', v); if (k === 'seasonPick') save('season', v); };
